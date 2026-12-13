@@ -1,7 +1,7 @@
 // 実行: node --test scripts/check.test.mjs
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -45,8 +45,12 @@ test('hook は前回の返答の指摘を additionalContext で返し、英語�
     assert.equal(r.status, 0);
     return r.stdout;
   };
-  const ctx = JSON.parse(run('おっしゃる通りです。' + 'あ'.repeat(70) + '。')).hookSpecificOutput.additionalContext;
-  assert.match(ctx, /長い文/);
-  assert.match(ctx, /おっしゃる通り/);
-  assert.equal(run('This is an English answer! ' + 'Long text. '.repeat(10)), '');
+  try {
+    const ctx = JSON.parse(run('おっしゃる通りです。' + 'あ'.repeat(70) + '。')).hookSpecificOutput.additionalContext;
+    assert.match(ctx, /長い文/);
+    assert.match(ctx, /おっしゃる通り/);
+    assert.equal(run('This is an English answer! ' + 'Long text. '.repeat(10)), '');
+  } finally {
+    rmSync(transcript, { force: true });
+  }
 });
