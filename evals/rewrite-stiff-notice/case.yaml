@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: rewrite-stiff-notice
+expected_outcome: |
+  元の意味（機能を追加できる、一部の機能は管理者の承認が要る）を残し、短い文に分けて書き直す。前置きや解説は付けない。
+  60字を超える文・読点が3つ以上の文・LLM口調の定型句・冗長表現がない。

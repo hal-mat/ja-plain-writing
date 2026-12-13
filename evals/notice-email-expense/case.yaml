@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: notice-email-expense
+expected_outcome: |
+  件名と本文のあるメールを書く。要点の5項目をすべて正しく含める。
+  60字を超える文・読点が3つ以上の文・LLM口調の定型句・冗長表現がない。
